@@ -1,10 +1,10 @@
 @echo off
-rem Person 10 - Frontend components and customer pages: commits this member's
-rem files on branch member-10/frontend-components and pushes it for a PR.
+rem Imdaad - Frontend components and customer pages: commits this member's
+rem files on branch Imdaad/frontend-components and pushes it for a PR.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 10 Frontend components and customer pages
+title Sri Lanka Tourism - Imdaad  Frontend components and customer pages
 
 where git >nul 2>nul
 if errorlevel 1 (

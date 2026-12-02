@@ -1,10 +1,10 @@
 @echo off
-rem Person 12 - Integration testing and documentation: commits this member's
-rem files on branch member-12/testing-documentation and pushes it for a PR.
+rem Sureka - Integration testing and documentation: commits this member's
+rem files on branch Sureka/testing-documentation and pushes it for a PR.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 12 Integration testing and documentation
+title Sri Lanka Tourism - Sureka  Integration testing and documentation
 
 where git >nul 2>nul
 if errorlevel 1 (

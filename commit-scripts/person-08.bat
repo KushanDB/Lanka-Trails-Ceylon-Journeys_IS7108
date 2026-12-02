@@ -1,10 +1,10 @@
 @echo off
-rem Person 08 - Booking API: commits this member's files on
-rem branch member-08/booking-api and pushes it for a pull request.
+rem Manuja - Booking API: commits this member's files on
+rem branch Manuja/booking-api and pushes it for a pull request.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 08 Booking API
+title Sri Lanka Tourism - Manuja  Booking API
 
 where git >nul 2>nul
 if errorlevel 1 (

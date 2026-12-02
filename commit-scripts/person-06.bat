@@ -1,10 +1,10 @@
 @echo off
-rem Person 06 - SOAP service core: commits this member's files on
-rem branch member-06/soap-service and pushes it for a pull request.
+rem Indunil - SOAP service core: commits this member's files on
+rem branch Indunil/soap-service and pushes it for a pull request.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 06 SOAP service core
+title Sri Lanka Tourism - Indunil  SOAP service core
 
 where git >nul 2>nul
 if errorlevel 1 (

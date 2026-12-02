@@ -1,10 +1,10 @@
 @echo off
-rem Person 11 - Database and sample data: commits this member's files on
-rem branch member-11/database and pushes it for a pull request.
+rem Nilushika - Database and sample data: commits this member's files on
+rem branch Nilushika/database and pushes it for a pull request.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 11 Database and sample data
+title Sri Lanka Tourism - Nilushika  Database and sample data
 
 where git >nul 2>nul
 if errorlevel 1 (

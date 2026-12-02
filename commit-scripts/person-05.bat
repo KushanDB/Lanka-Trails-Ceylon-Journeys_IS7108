@@ -1,10 +1,10 @@
 @echo off
-rem Person 05 - Authentication and security: commits this member's files on
-rem branch member-05/auth-security and pushes it for a pull request.
+rem Bimsara - Authentication and security: commits this member's files on
+rem branch Bimsara/auth-security and pushes it for a pull request.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 05 Authentication and security
+title Sri Lanka Tourism - Bimsara  Authentication and security
 
 where git >nul 2>nul
 if errorlevel 1 (

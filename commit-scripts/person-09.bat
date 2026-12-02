@@ -1,10 +1,10 @@
 @echo off
-rem Person 09 - Frontend application shell: commits this member's files on
-rem branch member-09/frontend-shell and pushes it for a pull request.
+rem Nuhas - Frontend application shell: commits this member's files on
+rem branch Nuhas/frontend-shell and pushes it for a pull request.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 09 Frontend application shell
+title Sri Lanka Tourism - Nuhas  Frontend application shell
 
 where git >nul 2>nul
 if errorlevel 1 (

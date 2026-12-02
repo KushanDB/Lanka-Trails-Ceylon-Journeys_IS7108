@@ -1,10 +1,10 @@
 @echo off
-rem Person 02 - Backend middleware and utilities: commits this member's files
-rem on branch member-02/backend-middleware and pushes it for a pull request.
+rem Ashan - Backend middleware and utilities: commits this member's files
+rem on branch Ashan/backend-middleware and pushes it for a pull request.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 02 Backend middleware and utilities
+title Sri Lanka Tourism - Ashan  Backend middleware and utilities
 
 where git >nul 2>nul
 if errorlevel 1 (

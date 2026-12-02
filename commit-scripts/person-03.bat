@@ -1,10 +1,10 @@
 @echo off
-rem Person 03 - Destination management: commits this member's files on
-rem branch member-03/destination-management and pushes it for a pull request.
+rem Ashini - Destination management: commits this member's files on
+rem branch Ashini/destination-management and pushes it for a pull request.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 03 Destination management
+title Sri Lanka Tourism - Ashini  Destination management
 
 where git >nul 2>nul
 if errorlevel 1 (

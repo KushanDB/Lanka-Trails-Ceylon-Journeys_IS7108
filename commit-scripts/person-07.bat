@@ -1,10 +1,10 @@
 @echo off
-rem Person 07 - SOAP integration and availability: commits this member's
-rem files on branch member-07/soap-integration and pushes it for a pull request.
+rem Krishan - SOAP integration and availability: commits this member's
+rem files on branch Krishan/soap-integration and pushes it for a pull request.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 07 SOAP integration and availability
+title Sri Lanka Tourism - Krishan  SOAP integration and availability
 
 where git >nul 2>nul
 if errorlevel 1 (

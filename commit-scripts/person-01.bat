@@ -1,10 +1,10 @@
 @echo off
-rem Person 01 - Project setup and backend bootstrap: commits this member's
-rem files on branch member-01/project-setup and pushes it for a pull request.
+rem Kushan - Project setup and backend bootstrap: commits this member's
+rem files on branch Kushan/project-setup and pushes it for a pull request.
 rem Can run at any time once the core baseline is in main.
 setlocal
 cd /d "%~dp0.."
-title Sri Lanka Tourism - Person 01 Project setup and backend bootstrap
+title Sri Lanka Tourism - Kushan  Project setup and backend bootstrap
 
 where git >nul 2>nul
 if errorlevel 1 (

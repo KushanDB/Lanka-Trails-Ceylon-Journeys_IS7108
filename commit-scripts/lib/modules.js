@@ -11,10 +11,10 @@
  */
 
 const MODULES = {
-  // ── Core baseline (committed by the integration lead) ─────────────────
+  // ── Core baseline (committed by Kushan, integration lead) ─────────────
 
   core: {
-    title: 'Core baseline (integration lead)',
+    title: 'Core baseline (Kushan – integration lead)',
     bat: null,
     branch: 'feature/core-baseline',
     commits: [
@@ -33,12 +33,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 01 — Project setup and backend server bootstrap ────────────
+  // ── Kushan — Project setup and backend server bootstrap ───────────────
 
   m01: {
-    title: 'Person 01 – Project setup and backend bootstrap',
+    title: 'Kushan – Project setup and backend bootstrap',
     bat: 'person-01.bat',
-    branch: 'member-01/project-setup',
+    branch: 'Kushan/project-setup',
     commits: [
       {
         message: 'chore(scripts): environment check and database setup scripts',
@@ -59,12 +59,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 02 — Backend middleware, utilities and seed scripts ─────────
+  // ── Ashan — Backend middleware, utilities and seed scripts ─────────────
 
   m02: {
-    title: 'Person 02 – Backend middleware and utilities',
+    title: 'Ashan – Backend middleware and utilities',
     bat: 'person-02.bat',
-    branch: 'member-02/backend-middleware',
+    branch: 'Ashan/backend-middleware',
     commits: [
       {
         message: 'feat(backend): environment config and JWT authentication middleware',
@@ -85,12 +85,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 03 — Destination management (full stack) ───────────────────
+  // ── Ashini — Destination management (full stack) ──────────────────────
 
   m03: {
-    title: 'Person 03 – Destination management',
+    title: 'Ashini – Destination management',
     bat: 'person-03.bat',
-    branch: 'member-03/destination-management',
+    branch: 'Ashini/destination-management',
     commits: [
       {
         message: 'feat(destinations): destination and user database repositories',
@@ -114,12 +114,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 04 — Package management (full stack) ───────────────────────
+  // ── Buthmika — Package management (full stack) ────────────────────────
 
   m04: {
-    title: 'Person 04 – Package management',
+    title: 'Buthmika – Package management',
     bat: 'person-04.bat',
-    branch: 'member-04/package-management',
+    branch: 'Buthmika/package-management',
     commits: [
       {
         message: 'feat(packages): package database repository and REST controller',
@@ -141,7 +141,7 @@ const MODULES = {
         ],
       },
       {
-        message: 'feat(packages): remaining package images and hero banners',
+        message: 'feat(packages): remaining package images',
         paths: [
           'frontend/public/images/packages/kandy-culture.jpg', 'frontend/public/images/packages/nuwara-eliya-tea.jpg',
           'frontend/public/images/packages/sigiriya-dambulla.jpg',
@@ -150,12 +150,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 05 — Authentication, routing and frontend API layer ────────
+  // ── Bimsara — Authentication, routing and frontend API layer ──────────
 
   m05: {
-    title: 'Person 05 – Authentication and security',
+    title: 'Bimsara – Authentication and security',
     bat: 'person-05.bat',
-    branch: 'member-05/auth-security',
+    branch: 'Bimsara/auth-security',
     commits: [
       {
         message: 'feat(auth): authentication controller and input validators',
@@ -176,12 +176,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 06 — SOAP service core ─────────────────────────────────────
+  // ── Indunil — SOAP service core ───────────────────────────────────────
 
   m06: {
-    title: 'Person 06 – SOAP service core',
+    title: 'Indunil – SOAP service core',
     bat: 'person-06.bat',
-    branch: 'member-06/soap-service',
+    branch: 'Indunil/soap-service',
     commits: [
       {
         message: 'feat(soap): SOAP service package configuration and DB test script',
@@ -202,12 +202,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 07 — SOAP operations and REST-to-SOAP integration ──────────
+  // ── Krishan — SOAP operations and REST-to-SOAP integration ────────────
 
   m07: {
-    title: 'Person 07 – SOAP integration and availability',
+    title: 'Krishan – SOAP integration and availability',
     bat: 'person-07.bat',
-    branch: 'member-07/soap-integration',
+    branch: 'Krishan/soap-integration',
     commits: [
       {
         message: 'feat(soap): availability check and quotation operations',
@@ -228,12 +228,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 08 — Booking API and admin booking management ──────────────
+  // ── Manuja — Booking API and admin booking management ─────────────────
 
   m08: {
-    title: 'Person 08 – Booking API',
+    title: 'Manuja – Booking API',
     bat: 'person-08.bat',
-    branch: 'member-08/booking-api',
+    branch: 'Manuja/booking-api',
     commits: [
       {
         message: 'feat(bookings): booking database repository',
@@ -254,12 +254,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 09 — Frontend application shell and framework ──────────────
+  // ── Nuhas — Frontend application shell and framework ──────────────────
 
   m09: {
-    title: 'Person 09 – Frontend application shell',
+    title: 'Nuhas – Frontend application shell',
     bat: 'person-09.bat',
-    branch: 'member-09/frontend-shell',
+    branch: 'Nuhas/frontend-shell',
     commits: [
       {
         message: 'feat(frontend): React project configuration and environment template',
@@ -283,12 +283,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 10 — Frontend shared components and customer pages ─────────
+  // ── Imdaad — Frontend shared components and customer pages ────────────
 
   m10: {
-    title: 'Person 10 – Frontend components and customer pages',
+    title: 'Imdaad – Frontend components and customer pages',
     bat: 'person-10.bat',
-    branch: 'member-10/frontend-components',
+    branch: 'Imdaad/frontend-components',
     commits: [
       {
         message: 'feat(components): card components and place image display',
@@ -309,12 +309,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 11 — Database schemas, seed data and admin dashboard ───────
+  // ── Nilushika — Database schemas, seed data and admin dashboard ───────
 
   m11: {
-    title: 'Person 11 – Database and sample data',
+    title: 'Nilushika – Database and sample data',
     bat: 'person-11.bat',
-    branch: 'member-11/database',
+    branch: 'Nilushika/database',
     commits: [
       {
         message: 'feat(database): application and partner database schemas',
@@ -335,12 +335,12 @@ const MODULES = {
     ],
   },
 
-  // ── Person 12 — Integration testing and documentation ─────────────────
+  // ── Sureka — Integration testing and documentation ────────────────────
 
   m12: {
-    title: 'Person 12 – Integration testing and documentation',
+    title: 'Sureka – Integration testing and documentation',
     bat: 'person-12.bat',
-    branch: 'member-12/testing-documentation',
+    branch: 'Sureka/testing-documentation',
     commits: [
       {
         message: 'test(e2e): end-to-end test framework setup',

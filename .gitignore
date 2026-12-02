@@ -1,0 +1,41 @@
+# ---- Secrets: never commit real environment files ----
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# ---- Dependencies ----
+node_modules/
+**/node_modules/
+
+# ---- Build output ----
+dist/
+build/
+coverage/
+**/dist/
+**/build/
+
+# ---- Test output (browser screenshots) ----
+tests/e2e/output/
+
+# ---- Logs ----
+logs/
+*.log
+npm-debug.log*
+
+# ---- OS / editor files ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ---- Claude Code local settings (may contain personal paths) ----
+.claude/settings.local.json
+
+# ---- Local database dumps / backups ----
+*.sql.bak
+*.dump

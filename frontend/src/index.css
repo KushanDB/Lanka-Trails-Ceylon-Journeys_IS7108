@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * Lanka Trails Design System
+ * Palette derived from Trouvaille reference:
+ *   Deep Navy   #00366f | Coastal Steel #7aabc9 | Sky Ice #b6d8f1
+ *   Warm Sand   #ede4db | Alabaster     #f8f5f1 | Olive   #636c35
+ */
+@theme {
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-navy: #00366f;
+  --color-navy-deep: #002247;
+  --color-steel: #7aabc9;
+  --color-ice: #b6d8f1;
+  --color-sand: #ede4db;
+  --color-cream: #f8f5f1;
+  --color-olive: #636c35;
+  --color-olive-deep: #4c5326;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f8f5f1;
+    color: #0d1f33;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-variant-numeric: lining-nums;
+  }
+}
+
+/* Glassmorphism surfaces */
+@utility glass-nav {
+  @apply border-b border-[#00366f]/10 bg-[#f8f5f1]/82 backdrop-blur-xl shadow-[0_6px_28px_-14px_rgba(0,54,111,0.15)];
+}
+@utility glass-panel {
+  @apply rounded-2xl border border-white/70 bg-white/78 backdrop-blur-xl shadow-[0_14px_38px_-16px_rgba(0,54,111,0.16)];
+}
+@utility glass-hero {
+  @apply rounded-3xl border border-white/25 bg-white/14 backdrop-blur-xl shadow-[0_24px_60px_-14px_rgba(0,18,45,0.48)];
+}
+@utility glass-pill {
+  @apply rounded-full border border-white/55 bg-white/85 backdrop-blur-md shadow-[0_4px_14px_-4px_rgba(0,54,111,0.16)];
+}
+@utility glass-dark {
+  @apply rounded-2xl border border-[#b6d8f1]/22 bg-[#002247]/70 backdrop-blur-xl shadow-[0_18px_44px_-14px_rgba(0,10,28,0.5)];
+}
+
+/* Core interactive controls */
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-wide transition-all duration-200
+    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7aabc9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f5f1]
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-[#00366f] text-white shadow-[0_6px_18px_-6px_rgba(0,54,111,0.55)]
+    hover:-translate-y-0.5 hover:bg-[#002854] hover:shadow-[0_10px_22px_-6px_rgba(0,54,111,0.6)];
+}
+@utility btn-accent {
+  @apply btn bg-[#636c35] text-white shadow-[0_6px_18px_-6px_rgba(99,108,53,0.5)]
+    hover:-translate-y-0.5 hover:bg-[#4e5528] hover:shadow-[0_10px_22px_-6px_rgba(99,108,53,0.55)];
+}
+@utility btn-sand {
+  @apply btn bg-[#ede4db] text-[#00366f] shadow-sm hover:-translate-y-0.5 hover:bg-white;
+}
+@utility btn-outline {
+  @apply btn border border-[#00366f]/18 bg-white/85 text-[#00366f] backdrop-blur-sm
+    hover:border-[#00366f]/35 hover:bg-[#ede4db]/55;
+}
+@utility btn-danger {
+  @apply btn bg-rose-600 text-white shadow-sm hover:bg-rose-700 focus-visible:ring-rose-500;
+}
+@utility btn-sm {
+  @apply px-3.5 py-1.5 text-xs;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-[#00366f]/16 bg-white/90 px-3.5 py-2.5 text-sm text-[#0d1f33] shadow-[0_1px_2px_rgba(0,54,111,0.04)]
+    placeholder:text-[#6d7e8f] transition focus:border-[#00366f] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#b6d8f1]/55;
+}
+@utility label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3d5268];
+}
+@utility card {
+  @apply rounded-2xl border border-[#00366f]/10 bg-white/92 backdrop-blur-sm shadow-[0_10px_32px_-18px_rgba(0,54,111,0.18)];
+}
+@utility page {
+  @apply mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:py-12;
+}
+@utility h1 {
+  @apply font-display text-3xl font-semibold tracking-tight text-[#00366f] sm:text-5xl;
+}
+@utility h2 {
+  @apply font-display text-2xl font-semibold tracking-tight text-[#00366f] sm:text-3xl;
+}

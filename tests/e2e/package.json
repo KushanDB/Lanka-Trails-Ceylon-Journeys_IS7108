@@ -1,0 +1,16 @@
+{
+  "name": "tourism-e2e-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "End-to-end browser tests: React -> Express REST -> SOAP -> MySQL (IS 7108)",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 *.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

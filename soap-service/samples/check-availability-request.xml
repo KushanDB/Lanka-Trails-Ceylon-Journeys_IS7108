@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- POST http://localhost:8000/partner
+     Content-Type: text/xml; charset=utf-8
+     SOAPAction: "urn:is7108:tourism-partner#CheckAvailability" -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:par="urn:is7108:tourism-partner">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <par:CheckAvailabilityRequest>
+      <par:serviceCode>SVC-SIG-2D</par:serviceCode>
+      <par:travelDate>2027-02-15</par:travelDate>
+      <par:travellerCount>2</par:travellerCount>
+    </par:CheckAvailabilityRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PartnerTravelService - WSDL 1.1 contract for the SIMULATED travel partner.
+  Style: document/literal, SOAP 1.1 over HTTP.
+
+  The soap:address below is the default. At startup server.js replaces the
+  port with SOAP_PORT from .env, so the served WSDL always shows the real
+  endpoint.  Served at:  http://localhost:8000/partner?wsdl
+-->
+<definitions name="PartnerTravelService"
+    targetNamespace="urn:is7108:tourism-partner"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="urn:is7108:tourism-partner"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ============================ TYPES ============================ -->
+  <types>
+    <xsd:schema targetNamespace="urn:is7108:tourism-partner" elementFormDefault="qualified">
+
+      <!-- Shared input fields used by both operations -->
+      <xsd:complexType name="TravelQuery">
+        <xsd:sequence>
+          <xsd:element name="serviceCode"    type="xsd:string"/>  <!-- e.g. SVC-SIG-2D -->
+          <xsd:element name="travelDate"     type="xsd:date"/>    <!-- YYYY-MM-DD -->
+          <xsd:element name="travellerCount" type="xsd:int"/>     <!-- 1 .. 100 -->
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- CheckAvailability -->
+      <xsd:element name="CheckAvailabilityRequest" type="tns:TravelQuery"/>
+      <xsd:element name="CheckAvailabilityResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="available"         type="xsd:boolean"/>
+            <xsd:element name="availableCapacity" type="xsd:int"/>
+            <xsd:element name="serviceCode"       type="xsd:string"/>
+            <xsd:element name="travelDate"        type="xsd:date"/>
+            <xsd:element name="travellerCount"    type="xsd:int"/>
+            <xsd:element name="message"           type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- GetQuotation -->
+      <xsd:element name="GetQuotationRequest" type="tns:TravelQuery"/>
+      <xsd:element name="GetQuotationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="quoteReference" type="xsd:string"/>
+            <xsd:element name="serviceCode"    type="xsd:string"/>
+            <xsd:element name="travelDate"     type="xsd:date"/>
+            <xsd:element name="travellerCount" type="xsd:int"/>
+            <xsd:element name="unitPrice"      type="xsd:decimal"/>
+            <xsd:element name="totalPrice"     type="xsd:decimal"/>
+            <xsd:element name="currency"       type="xsd:string"/>
+            <xsd:element name="validUntil"     type="xsd:dateTime"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Placed inside <detail> of every SOAP fault -->
+      <xsd:element name="PartnerFault">
+        <xsd:complexType>
+          <xsd:sequence>
+            <!-- INVALID_REQUEST | UNKNOWN_SERVICE_CODE | INVALID_DATE |
+                 INVALID_TRAVELLER_COUNT | RATE_NOT_FOUND | INTERNAL_ERROR -->
+            <xsd:element name="errorCode" type="xsd:string"/>
+            <xsd:element name="message"   type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <!-- =========================== MESSAGES ========================== -->
+  <message name="CheckAvailabilityInput">
+    <part name="parameters" element="tns:CheckAvailabilityRequest"/>
+  </message>
+  <message name="CheckAvailabilityOutput">
+    <part name="parameters" element="tns:CheckAvailabilityResponse"/>
+  </message>
+  <message name="GetQuotationInput">
+    <part name="parameters" element="tns:GetQuotationRequest"/>
+  </message>
+  <message name="GetQuotationOutput">
+    <part name="parameters" element="tns:GetQuotationResponse"/>
+  </message>
+  <message name="PartnerFaultMessage">
+    <part name="fault" element="tns:PartnerFault"/>
+  </message>
+
+  <!-- =========================== PORT TYPE ========================= -->
+  <portType name="PartnerTravelPortType">
+    <operation name="CheckAvailability">
+      <documentation>Is there enough partner capacity for this service, date and number of travellers?</documentation>
+      <input  message="tns:CheckAvailabilityInput"/>
+      <output message="tns:CheckAvailabilityOutput"/>
+      <fault  name="PartnerFault" message="tns:PartnerFaultMessage"/>
+    </operation>
+    <operation name="GetQuotation">
+      <documentation>Price per person and total for this service, date and number of travellers.</documentation>
+      <input  message="tns:GetQuotationInput"/>
+      <output message="tns:GetQuotationOutput"/>
+      <fault  name="PartnerFault" message="tns:PartnerFaultMessage"/>
+    </operation>
+  </portType>
+
+  <!-- ============================ BINDING ========================== -->
+  <binding name="PartnerTravelBinding" type="tns:PartnerTravelPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="CheckAvailability">
+      <soap:operation soapAction="urn:is7108:tourism-partner#CheckAvailability"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="PartnerFault"><soap:fault name="PartnerFault" use="literal"/></fault>
+    </operation>
+    <operation name="GetQuotation">
+      <soap:operation soapAction="urn:is7108:tourism-partner#GetQuotation"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="PartnerFault"><soap:fault name="PartnerFault" use="literal"/></fault>
+    </operation>
+  </binding>
+
+  <!-- ============================ SERVICE ========================== -->
+  <service name="PartnerTravelService">
+    <documentation>Simulated travel partner for the IS 7108 Sri Lanka Tourism Platform (sample data only).</documentation>
+    <port name="PartnerTravelPort" binding="tns:PartnerTravelBinding">
+      <soap:address location="http://localhost:8000/partner"/>
+    </port>
+  </service>
+</definitions>

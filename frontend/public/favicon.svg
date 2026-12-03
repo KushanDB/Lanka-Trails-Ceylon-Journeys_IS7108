@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00366f"/>
+      <stop offset="100%" stop-color="#002247"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="16" y1="14" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b6d8f1"/>
+      <stop offset="100%" stop-color="#7aabc9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="13.5" stroke="#b6d8f1" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- Architectural travel arch -->
+  <path d="M17 50V30C17 21.716 23.716 15 32 15C40.284 15 47 21.716 47 30V50" stroke="#ede4db" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Horizon sun -->
+  <circle cx="37.5" cy="26.5" r="4" fill="#ede4db" fill-opacity="0.95"/>
+  <!-- Stylized Sri Lanka hills & coastal wave -->
+  <path d="M17.5 39C22 34.5 26 34.5 30.5 38.5C34.5 42 39 36.5 46.5 39" stroke="url(#sky)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M17.5 45.5C23 42.5 28.5 42.5 34 45.5C38.5 48 42.5 46 46.5 44.5" stroke="#636c35" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

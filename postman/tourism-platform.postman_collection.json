@@ -1,0 +1,2208 @@
+{
+  "info": {
+    "name": "Sri Lanka Tourism Platform (IS 7108)",
+    "description": "REST and SOAP requests for the IS 7108 tourism platform. Folder 'SOAP partner service (direct)' calls the independent SOAP service directly. Folder 'REST API (Express)' calls the Express API; its availability and booking requests make Express call the SOAP service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "soapBaseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "restBaseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "customerEmail",
+      "value": ""
+    },
+    {
+      "key": "customerToken",
+      "value": ""
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@tourism-platform.test"
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "quotedTotal",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    },
+    {
+      "key": "newSlug",
+      "value": ""
+    },
+    {
+      "key": "destinationId",
+      "value": ""
+    },
+    {
+      "key": "newPackageCode",
+      "value": ""
+    },
+    {
+      "key": "packageId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "SOAP partner service (direct)",
+      "description": "Start the service first: scripts\\start-soap.bat. Dates come from database/partner-seed.sql.",
+      "item": [
+        {
+          "name": "Get WSDL",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{soapBaseUrl}}/partner?wsdl",
+              "host": [
+                "{{soapBaseUrl}}"
+              ],
+              "path": [
+                "partner"
+              ],
+              "query": [
+                {
+                  "key": "wsdl",
+                  "value": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "CheckAvailability - available (2027-02-15, 2 travellers)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:is7108:tourism-partner#CheckAvailability\""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:par=\"urn:is7108:tourism-partner\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <par:CheckAvailabilityRequest>\n      <par:serviceCode>SVC-SIG-2D</par:serviceCode>\n      <par:travelDate>2027-02-15</par:travelDate>\n      <par:travellerCount>2</par:travellerCount>\n    </par:CheckAvailabilityRequest>\n  </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapBaseUrl}}/partner",
+              "host": [
+                "{{soapBaseUrl}}"
+              ],
+              "path": [
+                "partner"
+              ]
+            }
+          }
+        },
+        {
+          "name": "CheckAvailability - insufficient capacity (2027-01-05, 3 travellers)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:is7108:tourism-partner#CheckAvailability\""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:par=\"urn:is7108:tourism-partner\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <par:CheckAvailabilityRequest>\n      <par:serviceCode>SVC-SIG-2D</par:serviceCode>\n      <par:travelDate>2027-01-05</par:travelDate>\n      <par:travellerCount>3</par:travellerCount>\n    </par:CheckAvailabilityRequest>\n  </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapBaseUrl}}/partner",
+              "host": [
+                "{{soapBaseUrl}}"
+              ],
+              "path": [
+                "partner"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GetQuotation - valid (2027-02-15, 2 travellers)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:is7108:tourism-partner#GetQuotation\""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:par=\"urn:is7108:tourism-partner\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <par:GetQuotationRequest>\n      <par:serviceCode>SVC-SIG-2D</par:serviceCode>\n      <par:travelDate>2027-02-15</par:travelDate>\n      <par:travellerCount>2</par:travellerCount>\n    </par:GetQuotationRequest>\n  </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapBaseUrl}}/partner",
+              "host": [
+                "{{soapBaseUrl}}"
+              ],
+              "path": [
+                "partner"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GetQuotation - fault: no rate (2027-10-15)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:is7108:tourism-partner#GetQuotation\""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:par=\"urn:is7108:tourism-partner\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <par:GetQuotationRequest>\n      <par:serviceCode>SVC-SIG-2D</par:serviceCode>\n      <par:travelDate>2027-10-15</par:travelDate>\n      <par:travellerCount>2</par:travellerCount>\n    </par:GetQuotationRequest>\n  </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapBaseUrl}}/partner",
+              "host": [
+                "{{soapBaseUrl}}"
+              ],
+              "path": [
+                "partner"
+              ]
+            }
+          }
+        },
+        {
+          "name": "CheckAvailability - fault: invalid traveller count (0)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:is7108:tourism-partner#CheckAvailability\""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:par=\"urn:is7108:tourism-partner\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <par:CheckAvailabilityRequest>\n      <par:serviceCode>SVC-SIG-2D</par:serviceCode>\n      <par:travelDate>2027-02-15</par:travelDate>\n      <par:travellerCount>0</par:travellerCount>\n    </par:CheckAvailabilityRequest>\n  </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapBaseUrl}}/partner",
+              "host": [
+                "{{soapBaseUrl}}"
+              ],
+              "path": [
+                "partner"
+              ]
+            }
+          }
+        },
+        {
+          "name": "CheckAvailability - fault: unknown service code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:is7108:tourism-partner#CheckAvailability\""
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n                  xmlns:par=\"urn:is7108:tourism-partner\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <par:CheckAvailabilityRequest>\n      <par:serviceCode>SVC-NOPE-1D</par:serviceCode>\n      <par:travelDate>2027-02-15</par:travelDate>\n      <par:travellerCount>2</par:travellerCount>\n    </par:CheckAvailabilityRequest>\n  </soapenv:Body>\n</soapenv:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapBaseUrl}}/partner",
+              "host": [
+                "{{soapBaseUrl}}"
+              ],
+              "path": [
+                "partner"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "REST API (Express)",
+      "description": "Start MySQL, scripts\\start-soap.bat and scripts\\start-backend.bat. Run folders 1-5 in order (the requests save tokens and ids into collection variables). Folder 6 needs the SOAP service stopped.",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{restBaseUrl}}/health",
+              "host": [
+                "{{restBaseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () {",
+                  "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Auth",
+          "item": [
+            {
+              "name": "Register customer (new random email)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/auth/register",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Demo Customer\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"Passw0rd1\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('customerEmail', 'customer' + Date.now() + '@example.test');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', function () {",
+                      "  if (pm.response.code !== 201) throw new Error('expected 201, got ' + pm.response.code);",
+                      "});",
+                      "pm.collectionVariables.set('customerToken', pm.response.json().data.token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Login customer",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/auth/login",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"Passw0rd1\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});",
+                      "pm.collectionVariables.set('customerToken', pm.response.json().data.token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Login admin (set adminEmail / adminPassword first)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/auth/login",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Set the collection variables adminEmail and adminPassword (use the CURRENT value column so they stay on your PC) to ADMIN_SEED_EMAIL / ADMIN_SEED_PASSWORD from backend\\.env. Never save the real password into the shared collection file.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});",
+                      "pm.collectionVariables.set('adminToken', pm.response.json().data.token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Me (current user)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/auth/me",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Login - wrong password -> 401",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/auth/login",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"WrongPass1\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 401', function () {",
+                      "  if (pm.response.code !== 401) throw new Error('expected 401, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code INVALID_CREDENTIALS', function () {",
+                      "  if (pm.response.json().error.code !== 'INVALID_CREDENTIALS') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Register - invalid input -> 400",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/auth/register",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"\",\n  \"email\": \"not-an-email\",\n  \"password\": \"short\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 400', function () {",
+                      "  if (pm.response.code !== 400) throw new Error('expected 400, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code VALIDATION_ERROR', function () {",
+                      "  if (pm.response.json().error.code !== 'VALIDATION_ERROR') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "2. Destinations & packages (public)",
+          "item": [
+            {
+              "name": "List destinations",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/destinations",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "destinations"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Search destinations (q=Kandy)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/destinations?q=Kandy",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "destinations"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "Kandy"
+                    }
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Destination details (id 1)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/destinations/1",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "destinations",
+                    "1"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "List packages",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/packages",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "packages"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Filter packages (maxPrice=40000, maxDays=3)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/packages?maxPrice=40000&maxDays=3",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "packages"
+                  ],
+                  "query": [
+                    {
+                      "key": "maxPrice",
+                      "value": "40000"
+                    },
+                    {
+                      "key": "maxDays",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Package details (id 1)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/packages/1",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "packages",
+                    "1"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Package not found -> 404",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/packages/999999",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "packages",
+                    "999999"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 404', function () {",
+                      "  if (pm.response.code !== 404) throw new Error('expected 404, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code PACKAGE_NOT_FOUND', function () {",
+                      "  if (pm.response.json().error.code !== 'PACKAGE_NOT_FOUND') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "3. Availability (REST -> SOAP)",
+          "item": [
+            {
+              "name": "Check availability + quotation (invokes SOAP)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/availability/check",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "availability",
+                    "check"
+                  ]
+                },
+                "description": "Express reads the package partner_service_code, then calls SOAP CheckAvailability and GetQuotation. Set SOAP_LOG_XML=true in backend\\.env to see the XML in the backend window.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-02-15\",\n  \"travellerCount\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('price comes from SOAP', function () {",
+                      "  var d = pm.response.json().data;",
+                      "  if (d.available !== true || d.totalPrice !== d.unitPrice * d.travellerCount) throw new Error(JSON.stringify(d));",
+                      "  pm.collectionVariables.set('quotedTotal', String(d.totalPrice));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Insufficient capacity (2027-01-05, 3 travellers) -> available:false",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/availability/check",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "availability",
+                    "check"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-01-05\",\n  \"travellerCount\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('not available', function () {",
+                      "  if (pm.response.json().data.available !== false) throw new Error('expected available:false');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "No partner rate (2027-10-15) -> 409",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/availability/check",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "availability",
+                    "check"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-10-15\",\n  \"travellerCount\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 409', function () {",
+                      "  if (pm.response.code !== 409) throw new Error('expected 409, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code QUOTATION_UNAVAILABLE', function () {",
+                      "  if (pm.response.json().error.code !== 'QUOTATION_UNAVAILABLE') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Invalid traveller count (0) -> 400",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/availability/check",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "availability",
+                    "check"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-02-15\",\n  \"travellerCount\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 400', function () {",
+                      "  if (pm.response.code !== 400) throw new Error('expected 400, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code VALIDATION_ERROR', function () {",
+                      "  if (pm.response.json().error.code !== 'VALIDATION_ERROR') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "No token -> 401",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/availability/check",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "availability",
+                    "check"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-02-15\",\n  \"travellerCount\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 401', function () {",
+                      "  if (pm.response.code !== 401) throw new Error('expected 401, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code AUTH_REQUIRED', function () {",
+                      "  if (pm.response.json().error.code !== 'AUTH_REQUIRED') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "4. Bookings (customer)",
+          "item": [
+            {
+              "name": "Create booking (re-checks SOAP, saves PENDING)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/bookings",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                },
+                "description": "expectedTotalPrice is optional. It is only COMPARED with the fresh SOAP quotation (409 PRICE_CHANGED if different); the stored price always comes from SOAP.",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-02-15\",\n  \"travellerCount\": 2,\n  \"customerNotes\": \"Vegetarian meals please\",\n  \"expectedTotalPrice\": \"{{quotedTotal}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', function () {",
+                      "  if (pm.response.code !== 201) throw new Error('expected 201, got ' + pm.response.code);",
+                      "});",
+                      "pm.collectionVariables.set('bookingId', String(pm.response.json().data.id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "My bookings",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/bookings/my",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "bookings",
+                    "my"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Booking details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/bookings/{{bookingId}}",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "bookings",
+                    "{{bookingId}}"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Cancel booking (PENDING only)",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/bookings/{{bookingId}}/cancel",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "bookings",
+                    "{{bookingId}}",
+                    "cancel"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Change of plans\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('status CANCELLED', function () {",
+                      "  if (pm.response.json().data.status !== 'CANCELLED') throw new Error(pm.response.json().data.status);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Cancel again -> 409",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/bookings/{{bookingId}}/cancel",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "bookings",
+                    "{{bookingId}}",
+                    "cancel"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 409', function () {",
+                      "  if (pm.response.code !== 409) throw new Error('expected 409, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code INVALID_STATUS_TRANSITION', function () {",
+                      "  if (pm.response.json().error.code !== 'INVALID_STATUS_TRANSITION') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Booking not available (sold out 2027-01-15) -> 409",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/bookings",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-01-15\",\n  \"travellerCount\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 409', function () {",
+                      "  if (pm.response.code !== 409) throw new Error('expected 409, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code NOT_AVAILABLE', function () {",
+                      "  if (pm.response.json().error.code !== 'NOT_AVAILABLE') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create second booking (for the admin requests)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/bookings",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-02-15\",\n  \"travellerCount\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', function () {",
+                      "  if (pm.response.code !== 201) throw new Error('expected 201, got ' + pm.response.code);",
+                      "});",
+                      "pm.collectionVariables.set('bookingId', String(pm.response.json().data.id));"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "5. Admin",
+          "item": [
+            {
+              "name": "Dashboard",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/admin/dashboard",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "dashboard"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "List bookings (status=PENDING)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/admin/bookings?status=PENDING",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "bookings"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "PENDING"
+                    }
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Confirm booking",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/admin/bookings/{{bookingId}}/status",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "bookings",
+                    "{{bookingId}}",
+                    "status"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"CONFIRMED\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Invalid transition CONFIRMED -> PENDING -> 409",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/admin/bookings/{{bookingId}}/status",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "bookings",
+                    "{{bookingId}}",
+                    "status"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"PENDING\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 409', function () {",
+                      "  if (pm.response.code !== 409) throw new Error('expected 409, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code INVALID_STATUS_TRANSITION', function () {",
+                      "  if (pm.response.json().error.code !== 'INVALID_STATUS_TRANSITION') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Customer cannot cancel a CONFIRMED booking -> 409",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/bookings/{{bookingId}}/cancel",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "bookings",
+                    "{{bookingId}}",
+                    "cancel"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 409', function () {",
+                      "  if (pm.response.code !== 409) throw new Error('expected 409, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code CANCELLATION_NOT_ALLOWED', function () {",
+                      "  if (pm.response.json().error.code !== 'CANCELLATION_NOT_ALLOWED') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Customer calling admin endpoint -> 403",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{restBaseUrl}}/admin/dashboard",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "dashboard"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 403', function () {",
+                      "  if (pm.response.code !== 403) throw new Error('expected 403, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code FORBIDDEN', function () {",
+                      "  if (pm.response.json().error.code !== 'FORBIDDEN') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create destination (creates data)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/destinations",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "destinations"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Demo Place\",\n  \"slug\": \"{{newSlug}}\",\n  \"district\": \"Badulla\",\n  \"shortDescription\": \"Created from Postman.\",\n  \"description\": \"A destination created from the Postman collection.\",\n  \"highlights\": \"Viewpoint\\nWaterfall\",\n  \"imageUrl\": null,\n  \"isActive\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('newSlug', 'demo-place-' + Date.now());"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', function () {",
+                      "  if (pm.response.code !== 201) throw new Error('expected 201, got ' + pm.response.code);",
+                      "});",
+                      "pm.collectionVariables.set('destinationId', String(pm.response.json().data.id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update destination",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/destinations/{{destinationId}}",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "destinations",
+                    "{{destinationId}}"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Demo Place (updated)\",\n  \"slug\": \"{{newSlug}}\",\n  \"district\": \"Badulla\",\n  \"shortDescription\": \"Updated from Postman.\",\n  \"description\": \"Updated description.\",\n  \"highlights\": \"Viewpoint\",\n  \"isActive\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Deactivate destination",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/destinations/{{destinationId}}/status",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "destinations",
+                    "{{destinationId}}",
+                    "status"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create package (creates data)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/packages",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "packages"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageCode\": \"{{newPackageCode}}\",\n  \"name\": \"Demo Package\",\n  \"description\": \"Created from Postman.\",\n  \"durationDays\": 2,\n  \"basePrice\": 25000,\n  \"currency\": \"LKR\",\n  \"maxTravellers\": 10,\n  \"itinerary\": \"Day 1: Arrive\\nDay 2: Depart\",\n  \"includedItems\": \"Hotel\\nBreakfast\",\n  \"excludedItems\": \"Lunch\",\n  \"imageUrl\": null,\n  \"partnerServiceCode\": \"SVC-SIG-2D\",\n  \"destinationIds\": [\n    1\n  ],\n  \"isActive\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('newPackageCode', 'PKG-DEMO-' + Date.now().toString(36).toUpperCase());"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 201', function () {",
+                      "  if (pm.response.code !== 201) throw new Error('expected 201, got ' + pm.response.code);",
+                      "});",
+                      "pm.collectionVariables.set('packageId', String(pm.response.json().data.id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Deactivate package",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/packages/{{packageId}}/status",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "packages",
+                    "{{packageId}}",
+                    "status"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () {",
+                      "  if (pm.response.code !== 200) throw new Error('expected 200, got ' + pm.response.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "6. SOAP failure (stop the SOAP service first)",
+          "description": "Close the SOAP service window (start-soap.bat) and keep Express running, then send this request. Expected: 503 SOAP_SERVICE_UNAVAILABLE and no booking created. Start SOAP again: the next request works without restarting Express.",
+          "item": [
+            {
+              "name": "Availability while SOAP is stopped -> 503",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/availability/check",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "availability",
+                    "check"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-02-15\",\n  \"travellerCount\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 503', function () {",
+                      "  if (pm.response.code !== 503) throw new Error('expected 503, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code SOAP_SERVICE_UNAVAILABLE', function () {",
+                      "  if (pm.response.json().error.code !== 'SOAP_SERVICE_UNAVAILABLE') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Booking while SOAP is stopped -> 503 (nothing saved)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{restBaseUrl}}/bookings",
+                  "host": [
+                    "{{restBaseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{customerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageId\": 1,\n  \"travelDate\": \"2027-02-15\",\n  \"travellerCount\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 503', function () {",
+                      "  if (pm.response.code !== 503) throw new Error('expected 503, got ' + pm.response.code);",
+                      "});",
+                      "pm.test('error code SOAP_SERVICE_UNAVAILABLE', function () {",
+                      "  if (pm.response.json().error.code !== 'SOAP_SERVICE_UNAVAILABLE') throw new Error('got ' + pm.response.json().error.code);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
